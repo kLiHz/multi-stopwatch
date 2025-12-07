@@ -49,6 +49,12 @@ export default function TimerItem({
     setDraft(timer.name ?? "");
   }, [timer.name]);
 
+  const handleSave = () => {
+    const name = draft.trim() === "" ? null : draft.trim();
+    onRename(timer.id, name);
+    setEditing(false);
+  };
+
   return (
     <div className={`timer-item ${layout === "compact" ? "compact" : "card"}`}>
       <div className="timer-left">
@@ -57,14 +63,10 @@ export default function TimerItem({
             className="name-input"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            onBlur={() => {
-              const name = draft.trim() === "" ? null : draft.trim();
-              onRename(timer.id, name);
-              setEditing(false);
-            }}
+            onBlur={handleSave}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
-                (e.target as HTMLInputElement).blur();
+                handleSave();
               } else if (e.key === "Escape") {
                 setDraft(timer.name ?? "");
                 setEditing(false);
