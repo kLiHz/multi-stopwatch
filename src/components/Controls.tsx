@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  Plus,
   Play,
   Square,
   Layout,
@@ -13,7 +12,6 @@ import { Lang, t } from "../i18n";
 
 type Props = {
   lang: Lang;
-  onAdd: () => void;
   onStartAll: () => void;
   onStopAll: () => void;
   layout: "compact" | "card";
@@ -25,7 +23,6 @@ type Props = {
 
 export default function Controls({
   lang,
-  onAdd,
   onStartAll,
   onStopAll,
   layout,
@@ -37,10 +34,7 @@ export default function Controls({
   return (
     <div className="controls">
       <div className="controls-left">
-        <button className="btn-primary" onClick={onAdd} title={t(lang, "add_timer")}>
-          <Plus size={18} />
-          <span>{t(lang, "add_timer")}</span>
-        </button>
+
         <button className="btn-secondary" onClick={onStartAll} title={t(lang, "start_all")}>
           <Play size={18} />
           <span>{t(lang, "start_all")}</span>

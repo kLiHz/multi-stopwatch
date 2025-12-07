@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Plus } from "lucide-react";
 import { Timer } from "./types";
 import Controls from "./components/Controls";
 import TimerItem from "./components/TimerItem";
@@ -194,7 +195,6 @@ export default function App() {
 
       <Controls
         lang={lang}
-        onAdd={addTimer}
         onStartAll={startAll}
         onStopAll={stopAll}
         layout={settings.layout}
@@ -205,11 +205,6 @@ export default function App() {
       />
 
       <main>
-        {timers.length === 0 ? (
-          <div className="empty">
-            <button onClick={addTimer}>{t(lang, "add_timer")}</button>
-          </div>
-        ) : (
           <div
             className={`timers-list ${
               settings.layout === "compact" ? "compact" : "card"
@@ -227,8 +222,11 @@ export default function App() {
                 onRename={renameTimer}
               />
             ))}
+            <button className="btn-primary" onClick={addTimer} title={t(lang, "add_timer")}>
+              <Plus size={18} />
+              <span>{t(lang, "add_timer")}</span>
+            </button>
           </div>
-        )}
       </main>
 
       <footer>
