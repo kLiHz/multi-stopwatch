@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Play, Pause, RotateCcw, Trash2, Edit2, Check, X } from "lucide-react";
 import { Timer } from "../types";
 import { formatMs } from "../utils/time";
 import { Lang, t } from "../i18n";
@@ -80,6 +81,7 @@ export default function TimerItem({
             {timer.name == null || timer.name === ""
               ? t(lang, "rename_placeholder")
               : timer.name}
+            <Edit2 size={14} className="edit-icon" />
           </div>
         )}
 
@@ -87,11 +89,27 @@ export default function TimerItem({
       </div>
 
       <div className="timer-right">
-        <button onClick={() => onToggle(timer.id)}>
-          {timer.running ? t(lang, "stop") : t(lang, "start")}
+        <button
+          className={`icon-btn ${timer.running ? "btn-pause" : "btn-play"}`}
+          onClick={() => onToggle(timer.id)}
+          title={timer.running ? t(lang, "stop") : t(lang, "start")}
+        >
+          {timer.running ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button onClick={() => onReset(timer.id)}>{t(lang, "reset")}</button>
-        <button onClick={() => onDelete(timer.id)}>{t(lang, "delete")}</button>
+        <button
+          className="icon-btn btn-reset"
+          onClick={() => onReset(timer.id)}
+          title={t(lang, "reset")}
+        >
+          <RotateCcw size={18} />
+        </button>
+        <button
+          className="icon-btn btn-delete"
+          onClick={() => onDelete(timer.id)}
+          title={t(lang, "delete")}
+        >
+          <Trash2 size={18} />
+        </button>
       </div>
     </div>
   );
