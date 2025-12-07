@@ -14,16 +14,16 @@ A small single-page application providing multiple independent stopwatches (coun
 This project is intentionally small and framework-agnostic in architecture so you can extend it.
 
 Getting started (development)
-1. Install deps:
+1. Install deps:\
    npm install
 
-2. Run dev server:
+2. Run dev server:\
    npm run dev
 
-3. Build:
+3. Build:\
    npm run build
 
-4. Preview build:
+4. Preview build:\
    npm run preview
 
 Notes about accuracy
