@@ -1,0 +1,98 @@
+import React, { useEffect, useRef, useState } from "react";
+import { Timer } from "../types";
+import { formatMs } from "../utils/time";
+import { Lang, t } from "../i18n";
+
+type Props = {
+  timer: Timer;
+  lang: Lang;
+  layout: "compact" | "card";
+  onToggle: (id: string) => void;
+  onReset: (id: string) => void;
+  onDelete: (id: string) => void;
+  onRename: (id: string, name: string | null) => void;
+};
+
+export default function TimerItem({
+  timer,
+  lang,
+  layout,
+  onToggle,
+  onReset,
+  onDelete,
+  onRename
+}: Props) {
+  const [now, setNow] = useState(Date.now());
+  const rafRef = useRef<number | null>(null);
+
+  // Update display via requestAnimationFrame for accuracy. Not using setInterval.
+  useEffect(() => {
+    function loop() {
+      setNow(Date.now());
+      rafRef.current = requestAnimationFrame(loop);
+    }
+    rafRef.current = requestAnimationFrame(loop);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const elapsed = timer.running
+    ? timer.accumulatedMs + (now - (timer.startTimeMs ?? now))
+    : timer.accumulatedMs;
+
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(timer.name ?? "");
+
+  useEffect(() => {
+    setDraft(timer.name ?? "");
+  }, [timer.name]);
+
+  return (
+    <div className={`timer-item ${layout === "compact" ? "compact" : "card"}`}>
+      <div className="timer-left">
+        {editing ? (
+          <input
+            className="name-input"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onBlur={() => {
+              const name = draft.trim() === "" ? null : draft.trim();
+              onRename(timer.id, name);
+              setEditing(false);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                (e.target as HTMLInputElement).blur();
+              } else if (e.key === "Escape") {
+                setDraft(timer.name ?? "");
+                setEditing(false);
+              }
+            }}
+            autoFocus
+          />
+        ) : (
+          <div
+            className="timer-name"
+            title={t(lang, "edit_name")}
+            onClick={() => setEditing(true)}
+          >
+            {timer.name == null || timer.name === ""
+              ? t(lang, "rename_placeholder")
+              : timer.name}
+          </div>
+        )}
+
+        <div className="timer-elapsed">{formatMs(elapsed)}</div>
+      </div>
+
+      <div className="timer-right">
+        <button onClick={() => onToggle(timer.id)}>
+          {timer.running ? t(lang, "stop") : t(lang, "start")}
+        </button>
+        <button onClick={() => onReset(timer.id)}>{t(lang, "reset")}</button>
+        <button onClick={() => onDelete(timer.id)}>{t(lang, "delete")}</button>
+      </div>
+    </div>
+  );
+}

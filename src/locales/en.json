@@ -1,0 +1,22 @@
+{
+  "app_title": "Multi Stopwatch",
+  "add_timer": "Add Timer",
+  "start": "Start",
+  "stop": "Stop",
+  "reset": "Reset",
+  "start_all": "Start All",
+  "stop_all": "Stop All",
+  "layout": "Layout",
+  "layout_compact": "Compact",
+  "layout_card": "Card",
+  "language": "Language",
+  "theme": "Theme",
+  "theme_auto": "Automatic",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "delete": "Delete",
+  "rename_placeholder": "Unnamed Timer",
+  "created": "Created",
+  "persisted_notice": "Timers are saved in your browser (localStorage).",
+  "edit_name": "Click to edit name"
+}
