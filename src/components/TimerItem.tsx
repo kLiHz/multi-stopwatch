@@ -44,10 +44,18 @@ export default function TimerItem({
 
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(timer.name ?? "");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setDraft(timer.name ?? "");
   }, [timer.name]);
+
+  useEffect(() => {
+    if (editing && inputRef.current) {
+      inputRef.current.focus();
+      inputRef.current.select();
+    }
+  }, [editing]);
 
   const handleSave = () => {
     const name = draft.trim() === "" ? null : draft.trim();
@@ -60,6 +68,7 @@ export default function TimerItem({
       <div className="timer-left">
         {editing ? (
           <input
+            ref={inputRef}
             className="name-input"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
